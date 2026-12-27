@@ -20,6 +20,7 @@ htmlcov/
 .env.*
 !.env.example
 .keychest/
+.grok.resume
 
 # Runtime store. Keep the empty data directory in git.
 data/master.key
