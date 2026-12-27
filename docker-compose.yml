@@ -1,6 +1,8 @@
 services:
   api:
-    build: ./api
+    build:
+      context: .
+      dockerfile: api/Dockerfile
     image: keychest-api:latest
     ports:
       - "${KEYCHEST_API_PORT:-8080}:8080"

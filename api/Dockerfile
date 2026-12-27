@@ -2,11 +2,12 @@ FROM python:3.13-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY api/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY VERSION .
-COPY app ./app
+COPY api/VERSION .
+COPY api/app ./app
+COPY README.md .
 
 EXPOSE 8080
 

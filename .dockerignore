@@ -27,6 +27,7 @@ htmlcov
 # Tests, docs, and local tooling are not needed in image builds
 tests
 *.md
+!README.md
 Makefile
 *.log
 .DS_Store

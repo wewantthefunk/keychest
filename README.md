@@ -11,7 +11,7 @@ Keychest is a self-hosted secret store. The API runs in Docker. Clients talk JSO
 3. Copy field names exactly. Every mutating or secret-reading call is `POST` with a JSON body, including reads.
 4. Treat `access_key_secret`, `master_password`, and returned `secret` values as credentials. Persist them only in the caller's secret store. Never log them.
 5. Branch on HTTP status first, then parse JSON. Success bodies and error bodies have different shapes.
-6. Confirm the live contract with `GET /health`, `GET /version`, and `GET /openapi.json` before generating a client.
+6. Confirm the live contract with `GET /health`, `GET /version`, `GET /readme`, and `GET /openapi.json` before generating a client.
 
 ## Start the API
 
@@ -66,7 +66,7 @@ Machine-readable schema:
 - Request bodies are JSON objects.
 - Send `Content-Type: application/json`.
 - Send `Accept: application/json`.
-- Success responses are JSON objects.
+- Success responses are JSON objects, except `GET /readme`, which returns the Markdown text of this file.
 - Application errors are JSON objects of the form `{"detail":"<message>"}`.
 - FastAPI request-validation failures use HTTP `422` and a `detail` array, not a string.
 - There is no pagination, filtering, or list-secrets endpoint.
@@ -171,6 +171,14 @@ Success `200`:
 ```
 
 Use this as a compatibility check. The current API version is `0.1.1`.
+
+### `GET /readme`
+
+No body. No credentials.
+
+Success `200` returns this file as Markdown text, not JSON.
+
+Use this when an application or coding agent needs the live API client contract from the running service.
 
 ### `POST /setup`
 
@@ -445,6 +453,7 @@ A generated library can expose these operations and nothing else:
 ```text
 health() -> {status}                                 # ok
 version() -> {version}
+readme() -> markdown text
 setup(master_password) -> {status}                  # created | authorized
 create_account(master_password) -> {access_key_id, access_key_secret}
 put_secret(access_key_id, access_key_secret, name, secret) -> {status, name}
@@ -519,7 +528,8 @@ If this file and the running service disagree, trust the service:
 
 1. `GET /health`
 2. `GET /version`
-3. `GET /openapi.json`
-4. `api/app/main.py`
+3. `GET /readme`
+4. `GET /openapi.json`
+5. `api/app/main.py`
 
 Operator setup, CLI commands, and local config are documented in `README.operator.md`.

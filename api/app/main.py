@@ -1,6 +1,8 @@
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Response
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
 from app.accounts import AccountError, create_account
@@ -73,6 +75,27 @@ def read_version() -> str:
     return VERSION_FILE.read_text(encoding="utf-8").strip()
 
 
+def readme_path() -> Path:
+    override = os.environ.get("KEYCHEST_README_FILE")
+    if override:
+        return Path(override)
+    candidates = (
+        VERSION_FILE.parent / "README.md",
+        VERSION_FILE.parent.parent / "README.md",
+    )
+    for path in candidates:
+        if path.is_file():
+            return path
+    return candidates[0]
+
+
+def read_readme() -> str:
+    path = readme_path()
+    if not path.is_file():
+        raise HTTPException(status_code=500, detail="README.md not found")
+    return path.read_text(encoding="utf-8")
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
@@ -81,6 +104,11 @@ def health() -> dict[str, str]:
 @app.get("/version")
 def version() -> dict[str, str]:
     return {"version": read_version()}
+
+
+@app.get("/readme", response_class=PlainTextResponse)
+def readme() -> str:
+    return read_readme()
 
 
 @app.post("/setup")
