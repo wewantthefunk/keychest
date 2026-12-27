@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CONFIG="${KEYCHEST_CONFIG:-$HOME/.keychest/.env}"
+IMAGE="${KEYCHEST_CLI_IMAGE:-keychest-cli:latest}"
+
+if [[ ! -f "$CONFIG" ]]; then
+  echo "keychest: config file not found: $CONFIG" >&2
+  echo "Create it from examples/keychest.env and place it at ~/.keychest/.env" >&2
+  exit 1
+fi
+
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  echo "keychest: CLI image not found: $IMAGE" >&2
+  echo "Build it with: docker build -t keychest-cli:latest ./cli" >&2
+  exit 1
+fi
+
+exec docker run --rm \
+  --add-host=host.docker.internal:host-gateway \
+  -v "$CONFIG:/etc/keychest/.env:ro" \
+  -e KEYCHEST_CONFIG=/etc/keychest/.env \
+  -e KEYCHEST_PROFILE="${KEYCHEST_PROFILE:-}" \
+  "$IMAGE" "$@"

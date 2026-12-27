@@ -1,0 +1,11 @@
+services:
+  api:
+    build: ./api
+    image: keychest-api:latest
+    ports:
+      - "${KEYCHEST_API_PORT:-8080}:8080"
+    environment:
+      KEYCHEST_MASTER_KEY_FILE: /data/master.key
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

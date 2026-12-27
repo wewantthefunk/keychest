@@ -1,0 +1,34 @@
+.git
+.gitignore
+.github
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.keychest/
+
+# Runtime store
+data
+*.secret
+
+# Python
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
+.venv
+venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Tests, docs, and local tooling are not needed in image builds
+tests
+*.md
+Makefile
+*.log
+.DS_Store
+.idea
+.vscode
