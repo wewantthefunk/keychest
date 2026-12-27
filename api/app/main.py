@@ -73,6 +73,11 @@ def read_version() -> str:
     return VERSION_FILE.read_text(encoding="utf-8").strip()
 
 
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
 @app.get("/version")
 def version() -> dict[str, str]:
     return {"version": read_version()}

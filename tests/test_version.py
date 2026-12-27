@@ -14,12 +14,16 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cli"))
 
+from keychest.http import USER_AGENT
 from keychest.main import main
 from keychest.version import fetch_api_version, read_cli_version
 
 
 class VersionHandler(BaseHTTPRequestHandler):
+    last_user_agent = None
+
     def do_GET(self) -> None:  # noqa: N802
+        VersionHandler.last_user_agent = self.headers.get("User-Agent")
         if self.path != "/version":
             self.send_response(404)
             self.end_headers()
@@ -53,6 +57,8 @@ class VersionTests(unittest.TestCase):
             server.server_close()
             thread.join(timeout=2)
         self.assertEqual(version, "9.9.9")
+        self.assertEqual(VersionHandler.last_user_agent, USER_AGENT)
+        self.assertFalse(VersionHandler.last_user_agent.startswith("Python-urllib"))
 
     def test_version_command(self) -> None:
         server = HTTPServer(("127.0.0.1", 0), VersionHandler)

@@ -4,6 +4,8 @@ import json
 import urllib.error
 import urllib.request
 
+from keychest.http import json_headers
+
 
 class SecretError(Exception):
     """Raised when the secret API call fails."""
@@ -29,10 +31,7 @@ def call_secret(
     request = urllib.request.Request(
         url,
         data=body,
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
+        headers=json_headers(content_type=True),
         method="POST",
     )
 
@@ -68,10 +67,7 @@ def call_secret_get(
     request = urllib.request.Request(
         url,
         data=body,
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
+        headers=json_headers(content_type=True),
         method="POST",
     )
 

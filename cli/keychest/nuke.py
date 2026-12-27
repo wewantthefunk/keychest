@@ -4,6 +4,8 @@ import json
 import urllib.error
 import urllib.request
 
+from keychest.http import json_headers
+
 
 class NukeError(Exception):
     """Raised when the nuke API call fails."""
@@ -25,10 +27,7 @@ def call_nuke(
     request = urllib.request.Request(
         url,
         data=body,
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
+        headers=json_headers(content_type=True),
         method="POST",
     )
 

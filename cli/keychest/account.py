@@ -4,6 +4,8 @@ import json
 import urllib.error
 import urllib.request
 
+from keychest.http import json_headers
+
 
 class AccountError(Exception):
     """Raised when the account API call fails."""
@@ -15,10 +17,7 @@ def call_account(api_url: str, password: str, timeout: float = 5.0) -> tuple[int
     request = urllib.request.Request(
         url,
         data=body,
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
+        headers=json_headers(content_type=True),
         method="POST",
     )
 

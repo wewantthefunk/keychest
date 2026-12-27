@@ -11,7 +11,7 @@ Keychest is a self-hosted secret store. The API runs in Docker. Clients talk JSO
 3. Copy field names exactly. Every mutating or secret-reading call is `POST` with a JSON body, including reads.
 4. Treat `access_key_secret`, `master_password`, and returned `secret` values as credentials. Persist them only in the caller's secret store. Never log them.
 5. Branch on HTTP status first, then parse JSON. Success bodies and error bodies have different shapes.
-6. Confirm the live contract with `GET /version` and `GET /openapi.json` before generating a client.
+6. Confirm the live contract with `GET /health`, `GET /version`, and `GET /openapi.json` before generating a client.
 
 ## Start the API
 
@@ -25,12 +25,14 @@ docker compose up -d --build
 The container always listens on port `8080`. The host port is `KEYCHEST_API_PORT` in the project `.env`. The sample default is `8080`. This checkout currently publishes `8281`.
 
 ```bash
+curl -s "http://127.0.0.1:${KEYCHEST_API_PORT:-8080}/health"
 curl -s "http://127.0.0.1:${KEYCHEST_API_PORT:-8080}/version"
 ```
 
 Expected:
 
 ```json
+{"status":"ok"}
 {"version":"0.1.1"}
 ```
 
@@ -127,7 +129,7 @@ A weak first password returns HTTP `400` and does not create `master.key`. Later
 
 Typical application bootstrap:
 
-1. `GET /version` to confirm the API is reachable.
+1. `GET /health` to confirm the API is reachable.
 2. `POST /setup` with the master password.
    - `201 {"status":"created"}` means this call initialized the store.
    - `200 {"status":"authorized"}` means the store already existed and the password matched.
@@ -146,6 +148,18 @@ Optional recovery path:
 
 All paths below are relative to the base URL.
 
+### `GET /health`
+
+No body. No credentials.
+
+Success `200`:
+
+```json
+{"status":"ok"}
+```
+
+Use this as the basic reachability check from applications, probes, and CI. It does not require `/setup` or a master password.
+
 ### `GET /version`
 
 No body.
@@ -156,7 +170,7 @@ Success `200`:
 {"version":"0.1.1"}
 ```
 
-Use this as a health and compatibility check. The current API version is `0.1.1`.
+Use this as a compatibility check. The current API version is `0.1.1`.
 
 ### `POST /setup`
 
@@ -422,13 +436,14 @@ Use this decision table in every client:
 | `404` | The authenticated target name or account was not found. |
 | `422` | The request JSON did not match the schema. Fix the client. |
 | `500` | Server-side storage or crypto failure. Do not assume the write succeeded. |
-| connection error | API is down, wrong host, or wrong port. Check `KEYCHEST_API_PORT` and `/version`. |
+| connection error | API is down, wrong host, or wrong port. Check `KEYCHEST_API_PORT` and `/health`. |
 
 ## Suggested client interface
 
 A generated library can expose these operations and nothing else:
 
 ```text
+health() -> {status}                                 # ok
 version() -> {version}
 setup(master_password) -> {status}                  # created | authorized
 create_account(master_password) -> {access_key_id, access_key_secret}
@@ -455,6 +470,7 @@ Implementation requirements:
 BASE_URL=http://127.0.0.1:8281
 MASTER='AAAbbb111!!!xx'
 
+curl -s "$BASE_URL/health"
 curl -s "$BASE_URL/version"
 
 curl -s -X POST "$BASE_URL/setup" \
@@ -501,8 +517,9 @@ Replace `8281` with the host port from the project `.env`.
 
 If this file and the running service disagree, trust the service:
 
-1. `GET /version`
-2. `GET /openapi.json`
-3. `api/app/main.py`
+1. `GET /health`
+2. `GET /version`
+3. `GET /openapi.json`
+4. `api/app/main.py`
 
 Operator setup, CLI commands, and local config are documented in `README.operator.md`.

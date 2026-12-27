@@ -4,6 +4,8 @@ import json
 import urllib.error
 import urllib.request
 
+from keychest.http import json_headers
+
 
 class BackupError(Exception):
     """Raised when the backup API call fails."""
@@ -27,10 +29,7 @@ def call_backup(
     request = urllib.request.Request(
         url,
         data=body,
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
+        headers=json_headers(content_type=True),
         method="POST",
     )
 
@@ -66,10 +65,7 @@ def call_backup_get(
     request = urllib.request.Request(
         url,
         data=json.dumps(body).encode("utf-8"),
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
+        headers=json_headers(content_type=True),
         method="POST",
     )
 
@@ -103,10 +99,7 @@ def call_backup_nuke(
     request = urllib.request.Request(
         url,
         data=body,
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
+        headers=json_headers(content_type=True),
         method="POST",
     )
 

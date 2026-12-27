@@ -6,6 +6,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from keychest.http import json_headers
+
 
 class VersionError(Exception):
     """Raised when a version cannot be read."""
@@ -30,7 +32,7 @@ def read_cli_version() -> str:
 
 def fetch_api_version(api_url: str, timeout: float = 5.0) -> str:
     url = f"{api_url.rstrip('/')}/version"
-    request = urllib.request.Request(url, headers={"Accept": "application/json"})
+    request = urllib.request.Request(url, headers=json_headers())
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
