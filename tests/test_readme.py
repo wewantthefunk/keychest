@@ -38,3 +38,14 @@ class ReadmeEndpointTests(unittest.TestCase):
         self.assertEqual(response.text, self.readme.read_text(encoding="utf-8"))
         self.assertIn("# Keychest API client guide", response.text)
         self.assertIn("### `GET /readme`", response.text)
+        self.assertIn("### `GET /readme.html`", response.text)
+
+    def test_readme_html_renders_markdown(self) -> None:
+        response = self.client.get("/readme.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("text/html", response.headers["content-type"])
+        self.assertIn("<!DOCTYPE html>", response.text)
+        self.assertIn("<h1>Keychest API client guide</h1>", response.text)
+        self.assertIn("<code>GET /readme.html</code>", response.text)
+        self.assertIn("<table>", response.text)
+        self.assertNotEqual(response.text, self.readme.read_text(encoding="utf-8"))

@@ -1,8 +1,9 @@
 import os
 from pathlib import Path
 
+import markdown as markdown_lib
 from fastapi import FastAPI, HTTPException, Response
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from app.accounts import AccountError, create_account
@@ -96,6 +97,50 @@ def read_readme() -> str:
     return path.read_text(encoding="utf-8")
 
 
+def render_readme_html(markdown_text: str) -> str:
+    body = markdown_lib.markdown(
+        markdown_text,
+        extensions=["fenced_code", "tables", "sane_lists"],
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keychest API client guide</title>
+  <style>
+    body {{
+      font-family: sans-serif;
+      line-height: 1.5;
+      max-width: 52rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }}
+    pre {{
+      overflow-x: auto;
+      background: #f4f4f4;
+      padding: 0.75rem;
+    }}
+    code {{
+      font-family: ui-monospace, monospace;
+    }}
+    table {{
+      border-collapse: collapse;
+    }}
+    th, td {{
+      border: 1px solid #ccc;
+      padding: 0.35rem 0.6rem;
+      text-align: left;
+    }}
+  </style>
+</head>
+<body>
+{body}
+</body>
+</html>
+"""
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
@@ -109,6 +154,11 @@ def version() -> dict[str, str]:
 @app.get("/readme", response_class=PlainTextResponse)
 def readme() -> str:
     return read_readme()
+
+
+@app.get("/readme.html", response_class=HTMLResponse)
+def readme_html() -> str:
+    return render_readme_html(read_readme())
 
 
 @app.post("/setup")
