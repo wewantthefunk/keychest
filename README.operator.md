@@ -6,7 +6,15 @@ API client contract for applications and coding agents: `README.md`.
 
 ## Quick start
 
-Copy the API port file, then start the API:
+From a fresh clone, run the API setup script:
+
+```bash
+./setup.sh
+```
+
+That copies `.env.example` to `.env` if needed, creates `~/.keychest` if needed, copies `examples/keychest.env` to `~/.keychest/.env` if needed, runs `make build` and `make api-up`, then creates the master password with `/setup` if `data/master.key` does not exist. Save the generated password; it is printed once. The copied CLI config uses the same port as `KEYCHEST_API_PORT`.
+
+The same steps can be run by hand. Copy the API port file, then start the API:
 
 ```bash
 cp .env.example .env
