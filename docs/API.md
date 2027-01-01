@@ -22,7 +22,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-The container always listens on port `8080`. The host port is `KEYCHEST_API_PORT` in the project `.env`. The sample default is `8080`. This checkout currently publishes `8281`.
+The container always listens on port `8080`. The host port is `KEYCHEST_API_PORT` in the project `.env`. The sample default is `8080`.
 
 ```bash
 curl -s "http://127.0.0.1:${KEYCHEST_API_PORT:-8080}/health"
@@ -52,7 +52,6 @@ Persistent state is on the host under `./data`, mounted at `/data` in the API co
 | Process on the API host | `http://127.0.0.1:<KEYCHEST_API_PORT>` |
 | Process in another container on the same machine | `http://host.docker.internal:<KEYCHEST_API_PORT>` |
 | Default sample port | `8080` |
-| This checkout | `8281` |
 
 Do not hard-code `8080` if the project `.env` sets another port. Inside a container, `localhost` is that container, not the API host.
 
@@ -485,7 +484,7 @@ Implementation requirements:
 ## Example application flow
 
 ```bash
-BASE_URL=http://127.0.0.1:8281
+BASE_URL=http://127.0.0.1:8080
 MASTER='AAAbbb111!!!xx'
 
 curl -s "$BASE_URL/health"
@@ -518,7 +517,7 @@ curl -s -X POST "$BASE_URL/secret/get" \
   }'
 ```
 
-Replace `8281` with the host port from the project `.env`.
+Replace `8080` with the host port from the project `.env`.
 
 ## What not to generate
 

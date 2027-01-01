@@ -101,7 +101,7 @@ keychest setup generate
 The same call is available directly:
 
 ```bash
-curl -s -X POST "http://127.0.0.1:8281/setup" \
+curl -s -X POST "http://127.0.0.1:8080/setup" \
   -H "Content-Type: application/json" \
   -d '{"master_password":"change-me"}'
 ```
@@ -124,7 +124,7 @@ keychest account 'change-me'
 The same call is available directly:
 
 ```bash
-curl -s -X POST "http://127.0.0.1:8281/account" \
+curl -s -X POST "http://127.0.0.1:8080/account" \
   -H "Content-Type: application/json" \
   -d '{"master_password":"change-me"}'
 ```
@@ -146,7 +146,7 @@ keychest secret '<access_key_id>' '<access_key_secret>' 'db-password' 'super-sec
 The same call is available directly:
 
 ```bash
-curl -s -X POST "http://127.0.0.1:8281/secret" \
+curl -s -X POST "http://127.0.0.1:8080/secret" \
   -H "Content-Type: application/json" \
   -d '{
     "access_key_id":"...",
@@ -175,7 +175,7 @@ keychest get '<access_key_id>' '<access_key_secret>' 'db-password'
 The same call is available directly:
 
 ```bash
-curl -s -X POST "http://127.0.0.1:8281/secret/get" \
+curl -s -X POST "http://127.0.0.1:8080/secret/get" \
   -H "Content-Type: application/json" \
   -d '{
     "access_key_id":"...",
@@ -200,7 +200,7 @@ keychest backup '<master_password>' '<access_key_id>' '<access_key_secret>'
 The same call is available directly:
 
 ```bash
-curl -s -X POST "http://127.0.0.1:8281/backup" \
+curl -s -X POST "http://127.0.0.1:8080/backup" \
   -H "Content-Type: application/json" \
   -d '{
     "master_password":"...",
@@ -227,7 +227,7 @@ keychest backup-get '<master_password>' 'db-password' '<access_key_id>'
 The same call is available directly:
 
 ```bash
-curl -s -X POST "http://127.0.0.1:8281/backup/get" \
+curl -s -X POST "http://127.0.0.1:8080/backup/get" \
   -H "Content-Type: application/json" \
   -d '{
     "master_password":"...",
@@ -253,7 +253,7 @@ keychest nuke '<master_password>' '<access_key_id>'
 The same call is available directly:
 
 ```bash
-curl -s -X POST "http://127.0.0.1:8281/nuke" \
+curl -s -X POST "http://127.0.0.1:8080/nuke" \
   -H "Content-Type: application/json" \
   -d '{
     "master_password":"...",
@@ -280,7 +280,7 @@ keychest backup-nuke '<master_password>' '<access_key_id>'
 The same call is available directly:
 
 ```bash
-curl -s -X POST "http://127.0.0.1:8281/backup-nuke" \
+curl -s -X POST "http://127.0.0.1:8080/backup-nuke" \
   -H "Content-Type: application/json" \
   -d '{
     "master_password":"...",
