@@ -7,7 +7,9 @@ Keychest stores passwords, API keys and other secrets on a computer you control.
 - **Backups.** Copy an account's secrets into a second set, encrypted with the master password.
 - **Recovery.** If an access key leaks, delete the account and its live secrets, then read the values from the backup.
 
-<!-- WHY I BUILT IT: to be written with the owner's own reason. -->
+## Why I built it
+
+I wanted somewhere to store private keys and still be able to get at them. It was mostly a "can I do this?" project: I wanted to see what it would look like.
 
 ## Quick start
 
