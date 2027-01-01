@@ -24,10 +24,10 @@ venv
 .coverage
 htmlcov
 
-# Tests, docs, and local tooling are not needed in image builds
+# Tests and local tooling are not needed in image builds.
+# The API serves docs/API.md at /readme, so docs/ must stay in the build.
 tests
 *.md
-!README.md
 Makefile
 *.log
 .DS_Store

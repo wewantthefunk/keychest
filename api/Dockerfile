@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY api/VERSION .
 COPY api/app ./app
-COPY README.md .
+COPY docs/API.md ./docs/API.md
 
 EXPOSE 8080
 

@@ -2,7 +2,7 @@
 
 Self-hosted key storage and retrieval. The API runs in Docker. The `keychest` CLI also runs in Docker and is invoked from the host as `keychest`.
 
-API client contract for applications and coding agents: `README.md`.
+API client contract for applications and coding agents: [`docs/API.md`](docs/API.md).
 
 ## Quick start
 
