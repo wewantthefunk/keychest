@@ -81,8 +81,8 @@ def readme_path() -> Path:
     if override:
         return Path(override)
     candidates = (
-        VERSION_FILE.parent / "README.md",
-        VERSION_FILE.parent.parent / "README.md",
+        VERSION_FILE.parent / "docs" / "API.md",
+        VERSION_FILE.parent.parent / "docs" / "API.md",
     )
     for path in candidates:
         if path.is_file():
@@ -93,7 +93,7 @@ def readme_path() -> Path:
 def read_readme() -> str:
     path = readme_path()
     if not path.is_file():
-        raise HTTPException(status_code=500, detail="README.md not found")
+        raise HTTPException(status_code=500, detail="docs/API.md not found")
     return path.read_text(encoding="utf-8")
 
 

@@ -11,16 +11,17 @@ sys.path.insert(0, str(ROOT / "api"))
 try:
     from fastapi.testclient import TestClient
 
-    from app.main import app
+    from app.main import app, readme_path
 except ImportError:
     TestClient = None
     app = None
+    readme_path = None
 
 
 @unittest.skipIf(TestClient is None, "API test dependencies are not installed")
 class ReadmeEndpointTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.readme = ROOT / "README.md"
+        self.readme = ROOT / "docs" / "API.md"
         self.env = mock.patch.dict(
             os.environ,
             {"KEYCHEST_README_FILE": str(self.readme)},
@@ -39,6 +40,11 @@ class ReadmeEndpointTests(unittest.TestCase):
         self.assertIn("# Keychest API client guide", response.text)
         self.assertIn("### `GET /readme`", response.text)
         self.assertIn("### `GET /readme.html`", response.text)
+
+    def test_default_path_is_the_api_guide(self) -> None:
+        with mock.patch.dict(os.environ):
+            del os.environ["KEYCHEST_README_FILE"]
+            self.assertEqual(readme_path(), self.readme)
 
     def test_readme_html_renders_markdown(self) -> None:
         response = self.client.get("/readme.html")
