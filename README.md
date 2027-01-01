@@ -47,6 +47,7 @@ The code is in [`master_key.py`](api/app/master_key.py), [`accounts.py`](api/app
 
 ## Limits
 
+- **It has not had an independent security review.**
 - **No HTTPS.** Passwords and secrets travel in plain HTTP requests, and Docker publishes the port on every network interface. Use it on a trusted machine or network, or put an HTTPS proxy in front.
 - **Run setup first.** Until a master password exists, anyone who can reach the API can set one.
 - **The command takes secrets as arguments,** so they can appear in shell history and process lists.
