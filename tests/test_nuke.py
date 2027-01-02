@@ -103,7 +103,9 @@ class NukeEndpointTests(unittest.TestCase):
         self.assertFalse(account_path(target["access_key_id"]).exists())
         self.assertFalse(secret_dir(target["access_key_id"]).exists())
         self.assertFalse(secret_path(target["access_key_id"], "db-password").exists())
-        self.assertTrue(backup_secret_path(target["access_key_id"], "db-password").is_file())
+        self.assertTrue(
+            backup_secret_path(target["access_key_id"], "db-password").is_file()
+        )
 
         recovered = self.client.post(
             "/backup/get",
@@ -118,7 +120,9 @@ class NukeEndpointTests(unittest.TestCase):
 
         self.assertTrue(account_path(other["access_key_id"]).is_file())
         self.assertTrue(secret_path(other["access_key_id"], "db-password").is_file())
-        self.assertTrue(backup_secret_path(other["access_key_id"], "db-password").is_file())
+        self.assertTrue(
+            backup_secret_path(other["access_key_id"], "db-password").is_file()
+        )
 
     def test_nuke_rejects_wrong_master_password(self) -> None:
         credentials = create_account()
@@ -135,8 +139,12 @@ class NukeEndpointTests(unittest.TestCase):
         self.assertEqual(response.status_code, 401)
         self.assertEqual(response.json(), {"detail": "unauthorized"})
         self.assertTrue(account_path(credentials["access_key_id"]).is_file())
-        self.assertTrue(secret_path(credentials["access_key_id"], "db-password").is_file())
-        self.assertTrue(backup_secret_path(credentials["access_key_id"], "db-password").is_file())
+        self.assertTrue(
+            secret_path(credentials["access_key_id"], "db-password").is_file()
+        )
+        self.assertTrue(
+            backup_secret_path(credentials["access_key_id"], "db-password").is_file()
+        )
 
     def test_nuke_does_not_require_access_key_secret(self) -> None:
         credentials = create_account()

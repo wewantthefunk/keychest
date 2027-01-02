@@ -9,7 +9,6 @@ from cryptography.fernet import Fernet, InvalidToken
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
-
 AUTHORIZED_VALUE = b"authorized"
 DEFAULT_MASTER_KEY_FILE = Path("/data/master.key")
 KDF_NAME = "pbkdf2_sha256"

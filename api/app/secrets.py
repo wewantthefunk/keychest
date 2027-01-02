@@ -12,7 +12,6 @@ from cryptography.fernet import Fernet, InvalidToken
 from app.accounts import accounts_dir, hash_access_key_secret
 from app.master_key import KDF_ITERATIONS, KDF_NAME, _derive_fernet
 
-
 SECRET_NAME_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,128}$")
 ACCESS_KEY_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 

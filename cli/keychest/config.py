@@ -4,7 +4,6 @@ import configparser
 import os
 from pathlib import Path
 
-
 DEFAULT_CONFIG_PATH = Path("/etc/keychest/.env")
 DEFAULT_PROFILE = "default"
 

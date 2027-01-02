@@ -45,19 +45,25 @@ class AccountEndpointTests(unittest.TestCase):
         self.tempdir.cleanup()
 
     def test_account_requires_setup(self) -> None:
-        response = self.client.post("/account", json={"master_password": "AAAbbb111!!!xx"})
+        response = self.client.post(
+            "/account", json={"master_password": "AAAbbb111!!!xx"}
+        )
         self.assertEqual(response.status_code, 400)
         self.assertFalse(self.accounts.exists())
 
     def test_account_rejects_wrong_master_password(self) -> None:
         create_master_key(self.master_key, "AAAbbb111!!!xx")
-        response = self.client.post("/account", json={"master_password": "wrong-secret"})
+        response = self.client.post(
+            "/account", json={"master_password": "wrong-secret"}
+        )
         self.assertEqual(response.status_code, 401)
         self.assertFalse(self.accounts.exists())
 
     def test_account_returns_credentials_and_stores_hash_only(self) -> None:
         create_master_key(self.master_key, "AAAbbb111!!!xx")
-        response = self.client.post("/account", json={"master_password": "AAAbbb111!!!xx"})
+        response = self.client.post(
+            "/account", json={"master_password": "AAAbbb111!!!xx"}
+        )
         self.assertEqual(response.status_code, 201)
 
         payload = response.json()

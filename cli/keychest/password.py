@@ -3,7 +3,6 @@ from __future__ import annotations
 import secrets
 import string
 
-
 UPPER = string.ascii_uppercase
 LOWER = string.ascii_lowercase
 DIGITS = string.digits

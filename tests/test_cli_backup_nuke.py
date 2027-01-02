@@ -24,7 +24,9 @@ class BackupNukeHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         length = int(self.headers.get("Content-Length", "0"))
-        BackupNukeHandler.last_payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        BackupNukeHandler.last_payload = json.loads(
+            self.rfile.read(length).decode("utf-8")
+        )
 
         if self.path != "/backup-nuke":
             self.send_response(404)
@@ -94,7 +96,9 @@ class CliBackupNukeTests(unittest.TestCase):
 
     def test_backup_nuke_command_prints_result(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(["backup-nuke", "master-secret", "key-id"])
         self.assertEqual(code, 0)
@@ -110,7 +114,9 @@ class CliBackupNukeTests(unittest.TestCase):
     def test_backup_nuke_command_unauthorized(self) -> None:
         BackupNukeHandler.mode = "unauthorized"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["backup-nuke", "wrong-master", "key-id"])
         self.assertEqual(code, 1)

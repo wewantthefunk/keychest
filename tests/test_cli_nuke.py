@@ -94,7 +94,9 @@ class CliNukeTests(unittest.TestCase):
 
     def test_nuke_command_prints_result(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(["nuke", "master-secret", "key-id"])
         self.assertEqual(code, 0)
@@ -110,7 +112,9 @@ class CliNukeTests(unittest.TestCase):
     def test_nuke_command_unauthorized(self) -> None:
         NukeHandler.mode = "unauthorized"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["nuke", "wrong-master", "key-id"])
         self.assertEqual(code, 1)

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 MIN_LENGTH = 14
 MIN_UPPER = 3
 MIN_LOWER = 3
