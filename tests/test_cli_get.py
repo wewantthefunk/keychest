@@ -93,7 +93,9 @@ class CliGetTests(unittest.TestCase):
 
     def test_get_command_prints_secret(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(["get", "key-id", "key-secret", "db-password"])
         self.assertEqual(code, 0)
@@ -102,7 +104,9 @@ class CliGetTests(unittest.TestCase):
     def test_get_command_unauthorized(self) -> None:
         GetHandler.mode = "unauthorized"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["get", "key-id", "wrong-secret", "db-password"])
         self.assertEqual(code, 1)

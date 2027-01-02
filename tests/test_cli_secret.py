@@ -32,10 +32,14 @@ class SecretHandler(BaseHTTPRequestHandler):
             return
 
         if SecretHandler.mode == "created":
-            body = json.dumps({"status": "created", "name": "db-password"}).encode("utf-8")
+            body = json.dumps({"status": "created", "name": "db-password"}).encode(
+                "utf-8"
+            )
             self.send_response(201)
         elif SecretHandler.mode == "updated":
-            body = json.dumps({"status": "updated", "name": "db-password"}).encode("utf-8")
+            body = json.dumps({"status": "updated", "name": "db-password"}).encode(
+                "utf-8"
+            )
             self.send_response(200)
         elif SecretHandler.mode == "invalid":
             body = json.dumps(
@@ -102,10 +106,18 @@ class CliSecretTests(unittest.TestCase):
 
     def test_secret_command_created(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(
-                    ["secret", "key-id", "key-secret", "db-password", "super-secret-value"]
+                    [
+                        "secret",
+                        "key-id",
+                        "key-secret",
+                        "db-password",
+                        "super-secret-value",
+                    ]
                 )
         self.assertEqual(code, 0)
         self.assertEqual(stdout.getvalue(), "created\n")
@@ -113,10 +125,18 @@ class CliSecretTests(unittest.TestCase):
     def test_secret_command_updated(self) -> None:
         SecretHandler.mode = "updated"
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(
-                    ["secret", "key-id", "key-secret", "db-password", "super-secret-value"]
+                    [
+                        "secret",
+                        "key-id",
+                        "key-secret",
+                        "db-password",
+                        "super-secret-value",
+                    ]
                 )
         self.assertEqual(code, 0)
         self.assertEqual(stdout.getvalue(), "updated\n")
@@ -124,10 +144,18 @@ class CliSecretTests(unittest.TestCase):
     def test_secret_command_unauthorized(self) -> None:
         SecretHandler.mode = "unauthorized"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(
-                    ["secret", "key-id", "wrong-secret", "db-password", "super-secret-value"]
+                    [
+                        "secret",
+                        "key-id",
+                        "wrong-secret",
+                        "db-password",
+                        "super-secret-value",
+                    ]
                 )
         self.assertEqual(code, 1)
         self.assertEqual(stderr.getvalue(), "unauthorized\n")

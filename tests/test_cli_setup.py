@@ -87,7 +87,9 @@ class CliSetupTests(unittest.TestCase):
 
     def test_setup_command_created(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(["setup", "cli-secret"])
         self.assertEqual(code, 0)
@@ -97,7 +99,9 @@ class CliSetupTests(unittest.TestCase):
     def test_setup_command_authorized(self) -> None:
         SetupHandler.mode = "authorized"
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(["setup", "cli-secret"])
         self.assertEqual(code, 0)
@@ -106,7 +110,9 @@ class CliSetupTests(unittest.TestCase):
     def test_setup_command_unauthorized(self) -> None:
         SetupHandler.mode = "unauthorized"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["setup", "wrong-secret"])
         self.assertEqual(code, 1)
@@ -115,16 +121,24 @@ class CliSetupTests(unittest.TestCase):
     def test_setup_command_weak_password(self) -> None:
         SetupHandler.mode = "weak"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["setup", "short"])
         self.assertEqual(code, 1)
-        self.assertEqual(stderr.getvalue(), "password must contain at least 14 characters\n")
+        self.assertEqual(
+            stderr.getvalue(), "password must contain at least 14 characters\n"
+        )
 
     def test_setup_command_generate(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
-            with mock.patch("keychest.main.generate_password", return_value="AAAbbb111!!!xxGEN"):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
+            with mock.patch(
+                "keychest.main.generate_password", return_value="AAAbbb111!!!xxGEN"
+            ):
                 with redirect_stdout(stdout):
                     code = main(["setup", "generate"])
         self.assertEqual(code, 0)

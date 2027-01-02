@@ -97,7 +97,9 @@ class CliBackupTests(unittest.TestCase):
 
     def test_backup_command_prints_result(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(["backup", "master-secret", "key-id", "key-secret"])
         self.assertEqual(code, 0)
@@ -106,7 +108,9 @@ class CliBackupTests(unittest.TestCase):
     def test_backup_command_unauthorized(self) -> None:
         BackupHandler.mode = "unauthorized"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["backup", "wrong-master", "key-id", "key-secret"])
         self.assertEqual(code, 1)

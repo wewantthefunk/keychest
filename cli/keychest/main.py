@@ -12,7 +12,6 @@ from keychest.secret import SecretError, call_secret, call_secret_get
 from keychest.setup import SetupError, call_setup
 from keychest.version import VersionError, fetch_api_version, read_cli_version
 
-
 HELP_OPTIONS = ("-h", "--h", "--help")
 COMMANDS = {
     "version",
@@ -100,14 +99,18 @@ def build_parser() -> argparse.ArgumentParser:
     add_help_flags(account_parser)
     account_parser.add_argument("password", help="master password")
 
-    secret_parser = subparsers.add_parser("secret", help="store a secret", add_help=False)
+    secret_parser = subparsers.add_parser(
+        "secret", help="store a secret", add_help=False
+    )
     add_help_flags(secret_parser)
     secret_parser.add_argument("access_key_id", help="account access key id")
     secret_parser.add_argument("access_key_secret", help="account access key secret")
     secret_parser.add_argument("name", help="secret name")
     secret_parser.add_argument("secret", help="secret value to store")
 
-    get_parser = subparsers.add_parser("get", help="return a stored secret", add_help=False)
+    get_parser = subparsers.add_parser(
+        "get", help="return a stored secret", add_help=False
+    )
     add_help_flags(get_parser)
     get_parser.add_argument("access_key_id", help="account access key id")
     get_parser.add_argument("access_key_secret", help="account access key secret")

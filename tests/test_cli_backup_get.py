@@ -24,7 +24,9 @@ class BackupGetHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         length = int(self.headers.get("Content-Length", "0"))
-        BackupGetHandler.last_payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        BackupGetHandler.last_payload = json.loads(
+            self.rfile.read(length).decode("utf-8")
+        )
 
         if self.path != "/backup/get":
             self.send_response(404)
@@ -96,7 +98,9 @@ class CliBackupGetTests(unittest.TestCase):
 
     def test_backup_get_command_prints_secret(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(["backup-get", "master-secret", "db-password"])
         self.assertEqual(code, 0)
@@ -112,7 +116,9 @@ class CliBackupGetTests(unittest.TestCase):
     def test_backup_get_command_unauthorized(self) -> None:
         BackupGetHandler.mode = "unauthorized"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["backup-get", "wrong-master", "db-password"])
         self.assertEqual(code, 1)

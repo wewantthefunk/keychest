@@ -58,7 +58,9 @@ class SetupEndpointTests(unittest.TestCase):
         self.tempdir.cleanup()
 
     def test_setup_creates_master_key_when_missing(self) -> None:
-        response = self.client.post("/setup", json={"master_password": "AAAbbb111!!!xx"})
+        response = self.client.post(
+            "/setup", json={"master_password": "AAAbbb111!!!xx"}
+        )
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.json(), {"status": "created"})
         self.assertTrue(self.path.is_file())

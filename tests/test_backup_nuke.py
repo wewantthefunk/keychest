@@ -100,11 +100,15 @@ class BackupNukeEndpointTests(unittest.TestCase):
             },
         )
 
-        self.assertFalse(backup_secret_path(target["access_key_id"], "db-password").exists())
+        self.assertFalse(
+            backup_secret_path(target["access_key_id"], "db-password").exists()
+        )
         self.assertFalse((backups_dir() / target["access_key_id"]).exists())
         self.assertTrue(account_path(target["access_key_id"]).is_file())
         self.assertTrue(secret_path(target["access_key_id"], "db-password").is_file())
-        self.assertTrue(backup_secret_path(other["access_key_id"], "db-password").is_file())
+        self.assertTrue(
+            backup_secret_path(other["access_key_id"], "db-password").is_file()
+        )
         self.assertTrue(secret_path(other["access_key_id"], "db-password").is_file())
 
     def test_backup_nuke_works_after_account_nuke(self) -> None:
@@ -120,7 +124,9 @@ class BackupNukeEndpointTests(unittest.TestCase):
             },
         )
         self.assertEqual(nuke.status_code, 200)
-        self.assertTrue(backup_secret_path(credentials["access_key_id"], "db-password").is_file())
+        self.assertTrue(
+            backup_secret_path(credentials["access_key_id"], "db-password").is_file()
+        )
 
         response = self.client.post(
             "/backup-nuke",
@@ -130,7 +136,9 @@ class BackupNukeEndpointTests(unittest.TestCase):
             },
         )
         self.assertEqual(response.status_code, 200)
-        self.assertFalse(backup_secret_path(credentials["access_key_id"], "db-password").exists())
+        self.assertFalse(
+            backup_secret_path(credentials["access_key_id"], "db-password").exists()
+        )
 
     def test_backup_nuke_rejects_wrong_master_password(self) -> None:
         credentials = create_account()
@@ -146,7 +154,9 @@ class BackupNukeEndpointTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 401)
         self.assertEqual(response.json(), {"detail": "unauthorized"})
-        self.assertTrue(backup_secret_path(credentials["access_key_id"], "db-password").is_file())
+        self.assertTrue(
+            backup_secret_path(credentials["access_key_id"], "db-password").is_file()
+        )
 
     def test_backup_nuke_missing_backup(self) -> None:
         response = self.client.post(

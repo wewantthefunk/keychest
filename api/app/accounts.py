@@ -9,7 +9,6 @@ from pathlib import Path
 
 from app.master_key import master_key_path
 
-
 ACCESS_KEY_ID_BYTES = 16
 ACCESS_KEY_SECRET_BYTES = 32
 

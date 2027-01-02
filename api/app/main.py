@@ -202,7 +202,9 @@ def require_master_password(master_password: str) -> None:
 
 
 @app.post("/account")
-def create_account_endpoint(payload: AccountRequest, response: Response) -> dict[str, str]:
+def create_account_endpoint(
+    payload: AccountRequest, response: Response
+) -> dict[str, str]:
     require_master_password(payload.master_password)
     try:
         credentials = create_account()
@@ -283,7 +285,9 @@ def retrieve_backup_secret_endpoint(payload: BackupRetrieveRequest) -> dict[str,
         raise HTTPException(status_code=401, detail="unauthorized") from exc
     except (SecretError, BackupError) as exc:
         if str(exc) == "backup secret not found":
-            raise HTTPException(status_code=404, detail="backup secret not found") from exc
+            raise HTTPException(
+                status_code=404, detail="backup secret not found"
+            ) from exc
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 

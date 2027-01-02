@@ -100,7 +100,13 @@ def backup_account_secrets(
             try:
                 stored = json.loads(path.read_text(encoding="utf-8"))
                 token = str(stored["token"])
-            except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            except (
+                OSError,
+                KeyError,
+                TypeError,
+                ValueError,
+                json.JSONDecodeError,
+            ) as exc:
                 raise SecretError(f"secret file is invalid: {path}") from exc
 
             plaintext = decrypt_secret(access_key_id, access_key_secret, token)

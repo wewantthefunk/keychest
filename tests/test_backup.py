@@ -164,7 +164,9 @@ class BackupEndpointTests(unittest.TestCase):
         self.assertEqual(response.json()["name"], "db-password")
         self.assertEqual(response.json()["access_key_id"], credentials["access_key_id"])
 
-    def test_retrieve_backup_secret_requires_access_key_id_when_names_collide(self) -> None:
+    def test_retrieve_backup_secret_requires_access_key_id_when_names_collide(
+        self,
+    ) -> None:
         first = create_account()
         second = create_account()
         self._store(first, "shared-name", "first-value")

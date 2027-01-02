@@ -87,7 +87,9 @@ class CliAccountTests(unittest.TestCase):
 
     def test_account_command_prints_credentials(self) -> None:
         stdout = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stdout(stdout):
                 code = main(["account", "master-secret"])
         self.assertEqual(code, 0)
@@ -101,7 +103,9 @@ class CliAccountTests(unittest.TestCase):
     def test_account_command_unauthorized(self) -> None:
         AccountHandler.mode = "unauthorized"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["account", "wrong-secret"])
         self.assertEqual(code, 1)
@@ -110,7 +114,9 @@ class CliAccountTests(unittest.TestCase):
     def test_account_command_requires_setup(self) -> None:
         AccountHandler.mode = "missing"
         stderr = io.StringIO()
-        with mock.patch.dict(os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CONFIG": str(self.config_path)}, clear=False
+        ):
             with redirect_stderr(stderr):
                 code = main(["account", "master-secret"])
         self.assertEqual(code, 1)

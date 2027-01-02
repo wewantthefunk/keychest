@@ -42,7 +42,9 @@ class VersionHandler(BaseHTTPRequestHandler):
 class VersionTests(unittest.TestCase):
     def test_read_cli_version(self) -> None:
         version_file = ROOT / "cli" / "VERSION"
-        with mock.patch.dict(os.environ, {"KEYCHEST_CLI_VERSION_FILE": str(version_file)}):
+        with mock.patch.dict(
+            os.environ, {"KEYCHEST_CLI_VERSION_FILE": str(version_file)}
+        ):
             self.assertEqual(read_cli_version(), "0.1.0")
 
     def test_fetch_api_version(self) -> None:
